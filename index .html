@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ابحث واقرأ وتعلم مجاناً</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ابحث واقرأ وتعلم مجاناً: آلاف الكتب والروايات العربية والإنجليزية المجانية، وفيديوهات وبودكاست في مكان واحد.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#F26A1B;--od:#C2500F;--os:#FFF1E6;--ink:#2B2118;--mut:#7A6A5C;--bd:#F3D9C6;--bg:#fff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:linear-gradient(160deg,#fff 0%,#F1F2F4 100%) fixed}body{background:transparent;color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+body{padding-bottom:84px}
+#splash{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#splash .logo{width:104px;height:104px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:800;font-size:34px;animation:pop 1.1s ease both}
+#splash p{color:var(--od);font-weight:600;animation:fade 1.2s .3s both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+header{background:var(--o);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 18px;border-radius:0 0 22px 22px}
+header h1{font-size:18px;font-weight:800;margin-bottom:10px}
+.sb{display:flex;gap:8px}
+.sb input{flex:1;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink)}
+.sb button{border:0;border-radius:12px;background:#fff;color:var(--od);font:inherit;font-weight:800;padding:0 16px}
+main{padding:16px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:16px;margin:4px 0 10px}
+.seg{display:flex;background:var(--os);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--o);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--bd);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink)}
+.chip:active{background:var(--os);border-color:var(--o)}
+.card{border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.card b{display:block;font-size:15px;line-height:1.5}
+.card small{color:var(--mut)}
+.card a{flex:none;background:var(--o);color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.st{text-align:center;color:var(--mut);padding:18px 0}
+.more{display:block;width:100%;border:1.5px solid var(--o);color:var(--od);background:#fff;border-radius:12px;padding:12px;font:inherit;font-weight:800;margin-top:6px}
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1.5px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:var(--mut);padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}
+nav button.on{color:var(--o);font-weight:800}
+.ln{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;font-weight:600}
+.ln small{display:block;color:var(--mut);font-weight:400}
+:focus-visible{outline:3px solid var(--od);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#splash .logo,#splash p{animation:none}}
+
+header{background:rgba(255,255,255,.88);color:var(--ink);box-shadow:0 2px 16px rgba(0,0,0,.06)}
+header h1{color:var(--od)}
+.sb input{background:#F1F2F4}
+.sb button{background:var(--o);color:#fff}
+.card,.ln,.chip,nav{background:rgba(255,255,255,.92)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;background:#E6E8EC;opacity:.7;animation:fl 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:220px;height:220px;top:8%;right:-60px}
+.bg i:nth-child(2){width:150px;height:150px;top:38%;left:-40px;background:#FFE7D6;animation-duration:20s}
+.bg i:nth-child(3){width:260px;height:260px;bottom:6%;right:-90px;background:#ECEEF1;animation-duration:24s}
+.bg i:nth-child(4){width:110px;height:110px;bottom:28%;left:22%;background:#FFF0E4;animation-duration:18s}
+.bg i:nth-child(5){width:80px;height:80px;top:20%;left:30%;border-radius:30%;background:#E9EBEE;animation-duration:22s}
+@keyframes fl{from{transform:translate(0,0) rotate(0)}to{transform:translate(26px,-34px) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+.gm{text-align:center}.gm p{margin:6px 0 12px;font-weight:600}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:0 auto 12px}
+.xo button,.mm button{aspect-ratio:1;border:1.5px solid var(--bd);border-radius:14px;background:#fff;font:inherit;font-size:30px;font-weight:800;color:var(--od)}
+.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto 12px}
+.mm button{font-size:28px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:320px;margin:0 auto}
+.ops button{border:1.5px solid var(--bd);border-radius:14px;background:#fff;padding:16px;font:inherit;font-size:20px;font-weight:800;color:var(--od)}
+.big{font-size:28px;margin:10px 0 16px}
+.gm .sb{max-width:320px;margin:0 auto}.gm .sb input{border:1.5px solid var(--bd)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="splash"><div class="logo">RAM</div><p>ابحث واقرأ وتعلم مجاناً</p></div>
+
+<header>
+  <h1>ابحث واقرأ وتعلم مجاناً</h1>
+  <div class="sb"><input id="q" type="search" placeholder="ابحث عن كتاب أو رواية..." enterkeyhint="search"><button id="go">بحث</button></div>
+</header>
+
+<main>
+  <section id="t-books" class="tab on">
+    <h2>أقسام الكتب</h2>
+    <div class="chips" id="bookChips"></div>
+    <div id="bookOut"></div>
+  </section>
+
+  <section id="t-novels" class="tab">
+    <div class="seg"><button data-l="ar" class="on">روايات عربي</button><button data-l="en">English novels</button></div>
+    <div class="chips" id="novelChips"></div>
+    <div id="novelOut"></div>
+  </section>
+
+  <section id="t-videos" class="tab">
+    <h2>فيديوهات تعليمية</h2>
+    <div id="vids"></div>
+  </section>
+
+  <section id="t-games" class="tab">
+    <h2>ألعاب</h2>
+    <div class="chips" id="gChips"></div>
+    <div id="game"><div class="st">اختاري لعبة من فوق</div></div>
+  </section>
+
+  <section id="t-pods" class="tab">
+    <h2>بودكاست</h2>
+    <div id="pods"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-t="books" class="on"><span>📚</span>كتب</button>
+  <button data-t="novels"><span>📖</span>روايات</button>
+  <button data-t="videos"><span>▶️</span>فيديو</button>
+  <button data-t="pods"><span>🎧</span>بودكاست</button>
+  <button data-t="games"><span>🎮</span>ألعاب</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s), enc=encodeURIComponent;
+setTimeout(()=>{$('#splash').style.opacity=0;setTimeout(()=>$('#splash').remove(),500)},1700);
+
+const BOOKS=[["علم النفس","psychology"],["كتب نفسية بالعربي","علم النفس"],["طب الأسنان","dentistry"],["الطب","medicine"],["السنة النبوية","السنة النبوية"],["قصص القرآن","قصص القرآن"],["الإمام الشافعي","الإمام الشافعي"],["العلوم","science"],["الزراعة","agriculture"],["الشيوخ والعلماء","العلماء"],["تطوير الذات","self development"],["كتب علمية بالعربي","علوم"],["الفيزياء","physics"],["فيزياء بالعربي","فيزياء"],["الكيمياء","chemistry"],["الأحياء","biology"],["الرياضيات","mathematics"],["الفلك","astronomy"],["الفلسفة","philosophy"],["علم الاجتماع","sociology"],["علم النفس الاجتماعي","social psychology"],["علم النفس الإكلينيكي","clinical psychology"],["التحليل النفسي","psychoanalysis"],["علم نفس الطفل","child psychology"],["علم النفس التربوي","علم النفس التربوي"],["اضطرابات نفسية","اضطرابات نفسية"],["الذكاء العاطفي","emotional intelligence"],["التخاطب","speech therapy"]];
+const NOV={ar:[["كل الروايات","رواية"],["رومانسية","رواية رومانسية"],["تاريخية","رواية تاريخية"],["بوليسية","رواية بوليسية"],["قصص قصيرة","قصص قصيرة"],["أدب عربي","أدب"],["مترجمة","رواية مترجمة"],["خيال علمي","رواية خيال علمي"],["رعب","رواية رعب"],["مغامرات","رواية مغامرات"],["قصص أطفال","قصص أطفال"],["حكايات شعبية","حكايات شعبية"],["أدب الرحلات","أدب الرحلات"],["مسرحيات","مسرحية"]],
+           en:[["All novels","novel"],["Romance","romance"],["Mystery","mystery"],["Horror","horror"],["Science fiction","science fiction"],["Historical","historical fiction"],["Adventure","adventure"],["Classics","classic"],["Short stories","short stories"],["Fairy tales","fairy tales"],["Children","children's stories"],["Fantasy","fantasy"],["Thriller","thriller"],["Detective","detective"],["Drama","drama"]]};
+const LANG={ar:{ol:"ara",ia:"Arabic",g:"ar"},en:{ol:"eng",ia:"English",g:"en"}};
+const VIDS=[["علم النفس","شرح علم النفس"],["طب الأسنان","شرح طب الأسنان"],["السيرة والقصص","قصص القرآن"],["تعلم التصميم","تعلم تصميم الجرافيك"],["تعلم الرسم الرقمي","تعلم الرسم الرقمي"],["علوم وتجارب","علوم مبسطة"]];
+const PODS=[["بودكاست ديني","بودكاست ديني"],["بودكاست علمي","بودكاست علمي"],["بودكاست إرشادي وتطوير الذات","بودكاست إرشادي"]];
+
+const chips=(id,list,fn)=>{const el=$(id);el.innerHTML="";list.forEach(([t,q])=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>fn(q);el.appendChild(b)})};
+
+async function jget(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+const S={
+ async ol(q,l,p){const d=await jget(`https://openlibrary.org/search.json?q=${enc(q)}&has_fulltext=true&limit=20&page=${p}`+(l?`&language=${l.ol}`:''));
+  return d.docs.map(x=>({t:x.title,a:(x.author_name||[])[0],u:x.ia&&x.ia[0]?`https://archive.org/details/${x.ia[0]}`:`https://openlibrary.org${x.key}`,s:'Open Library'}))},
+ async ia(q,l,p){const qq=q+(l?` AND language:${l.ia}`:'')+' AND mediatype:texts';
+  const d=await jget(`https://archive.org/advancedsearch.php?q=${enc(qq)}&fl[]=identifier&fl[]=title&fl[]=creator&rows=20&page=${p}&output=json`);
+  return d.response.docs.map(x=>({t:x.title,a:Array.isArray(x.creator)?x.creator[0]:x.creator,u:`https://archive.org/details/${x.identifier}`,s:'Internet Archive'}))},
+ async gb(q,l,p){const d=await jget(`https://www.googleapis.com/books/v1/volumes?q=${enc(q)}&filter=free-ebooks&maxResults=20&startIndex=${(p-1)*20}`+(l?`&langRestrict=${l.g}`:''));
+  return (d.items||[]).map(x=>({t:x.volumeInfo.title,a:(x.volumeInfo.authors||[])[0],u:x.volumeInfo.infoLink,s:'Google Books'}))},
+ async gu(q,l,p){const d=await jget(`https://gutendex.com/books?search=${enc(q)}&page=${p}`+(l?`&languages=${l.g}`:''));
+  return d.results.map(x=>({t:x.title,a:(x.authors[0]||{}).name,u:`https://www.gutenberg.org/ebooks/${x.id}`,s:'Gutenberg'}))}
+};
+
+function mk(out,q,lang){
+  let page=1,seen=new Set();
+  const box=$(out);box.innerHTML='<div class="st">جاري البحث...</div>';
+  const run=async()=>{
+    const rs=await Promise.allSettled(Object.values(S).map(f=>f(q,lang,page)));
+    const items=rs.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(x=>x.t&&x.u&&!seen.has(x.t.trim().toLowerCase()));
+    items.forEach(x=>seen.add(x.t.trim().toLowerCase()));
+    box.querySelector('.st')?.remove();box.querySelector('.more')?.remove();
+    if(!items.length&&page===1){box.innerHTML='<div class="st">مفيش نتائج. جرب كلمة تانية أو قسم تاني.</div>';return}
+    items.forEach(x=>{const c=document.createElement('div');c.className='card';
+      c.innerHTML=`<div><b></b><small></small></div><a target="_blank" rel="noopener">قراءة</a>`;
+      c.querySelector('b').textContent=x.t;c.querySelector('small').textContent=(x.a?x.a+' - ':'')+x.s;c.querySelector('a').href=x.u;box.appendChild(c)});
+    const m=document.createElement('button');m.className='more';m.textContent='عرض المزيد';
+    m.onclick=()=>{page++;m.textContent='جاري التحميل...';run()};box.appendChild(m);
+  };run();
+}
+
+let tab='books',nl='ar';
+function show(t){tab=t;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id==='t-'+t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#q').placeholder=t==='novels'?'ابحث عن رواية...':'ابحث عن كتاب...';scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+chips('#bookChips',BOOKS,q=>{$('#q').value=q;mk('#bookOut',q,null)});
+const setNov=()=>chips('#novelChips',NOV[nl],q=>{$('#q').value=q;mk('#novelOut',q,LANG[nl])});
+setNov();
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{nl=b.dataset.l;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));setNov();$('#novelOut').innerHTML=''});
+
+const search=()=>{const q=$('#q').value.trim();if(!q||tab==='games')return;
+  if(tab==='novels')mk('#novelOut',q,LANG[nl]);
+  else if(tab==='books')mk('#bookOut',q,null);
+  else if(tab==='videos')open('https://www.youtube.com/results?search_query='+enc(q),'_blank');
+  else open('https://www.youtube.com/results?search_query='+enc(q+' بودكاست'),'_blank')};
+$('#go').onclick=search;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+
+
+const G={
+xo(el){let b=Array(9).fill(''),over=0;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const win=p=>L.some(l=>l.every(i=>b[i]===p));
+const draw=t=>{el.innerHTML='<div class="gm"><p id="gs"></p><div class="xo"></div><button class="more" id="gr">لعبة جديدة</button></div>';el.querySelector('#gs').textContent=t||'دورك (X)';const g=el.querySelector('.xo');b.forEach((v,i)=>{const c=document.createElement('button');c.textContent=v;c.onclick=()=>mv(i);g.appendChild(c)});el.querySelector('#gr').onclick=()=>G.xo(el)};
+const f=p=>{for(const l of L){const v=l.map(k=>b[k]);if(v.filter(x=>x===p).length===2&&v.includes(''))return l[v.indexOf('')]}};
+const mv=i=>{if(over||b[i])return;b[i]='X';if(win('X')){over=1;return draw('مبروك! كسبتي 🎉')}if(!b.includes('')){over=1;return draw('تعادل')}
+ let c=f('O');if(c===undefined)c=f('X');if(c===undefined)c=b[4]===''?4:[0,2,6,8,1,3,5,7].find(k=>b[k]==='');
+ b[c]='O';if(win('O')){over=1;return draw('الكمبيوتر كسب 😅')}if(!b.includes('')){over=1;return draw('تعادل')}draw()};
+draw()},
+mem(el){const e=['🌸','🍊','⭐','🌙','🦋','🍀','🎈','🐚'];let d=[...e,...e].sort(()=>Math.random()-.5),o=[],m=0,n=0;
+el.innerHTML='<div class="gm"><p id="gs">حركات: 0</p><div class="mm"></div><button class="more" id="gr">لعبة جديدة</button></div>';
+const g=el.querySelector('.mm'),s=el.querySelector('#gs');
+d.forEach(x=>{const c=document.createElement('button');c.onclick=()=>{if(c.textContent||o.length>1)return;c.textContent=x;o.push(c);if(o.length===2){m++;s.textContent='حركات: '+m;if(o[0].textContent===o[1].textContent){n++;o=[];if(n===8)s.textContent='برافو! خلصتيها في '+m+' حركة 🎉'}else setTimeout(()=>{o.forEach(k=>k.textContent='');o=[]},700)}};g.appendChild(c)});
+el.querySelector('#gr').onclick=()=>G.mem(el)},
+math(el){let n=0,sc=0;const q=()=>{if(n===10){el.innerHTML=`<div class="gm"><p>نتيجتك ${sc} من 10 ${sc>=8?'🎉':'💪'}</p><button class="more" id="gr">العبي تاني</button></div>`;el.querySelector('#gr').onclick=()=>G.math(el);return}
+n++;const a=1+Math.random()*12|0,b=1+Math.random()*12|0,op=['+','-','×'][Math.random()*3|0],r=op==='+'?a+b:op==='-'?a-b:a*b;
+const o=new Set([r]);while(o.size<4)o.add(r+(Math.random()*11|0)-5);
+el.innerHTML=`<div class="gm"><p>سؤال ${n}/10</p><h3 class="big" dir="ltr">${a} ${op} ${b} = ?</h3><div class="ops"></div></div>`;
+[...o].sort(()=>Math.random()-.5).forEach(v=>{const c=document.createElement('button');c.textContent=v;c.onclick=()=>{if(v===r)sc++;q()};el.querySelector('.ops').appendChild(c)})};q()},
+guess(el){const t=1+Math.random()*100|0;let n=0;el.innerHTML='<div class="gm"><p id="gs">خمني رقم من 1 لـ 100</p><div class="sb"><input id="gi" type="number" inputmode="numeric"><button id="gb">خمّني</button></div></div>';
+el.querySelector('#gb').onclick=()=>{const v=+el.querySelector('#gi').value,s=el.querySelector('#gs');if(!v)return;n++;s.textContent=v===t?`صح! الرقم ${t} في ${n} محاولة 🎉`:v<t?'أكبر ⬆️':'أصغر ⬇️'}}
+};
+chips('#gChips',[["إكس أو","xo"],["الذاكرة","mem"],["حساب سريع","math"],["خمّن الرقم","guess"]],k=>G[k]($('#game')));
+const links=(id,list,base,sub)=>{$(id).innerHTML=list.map(([t,q])=>`<a class="ln" target="_blank" rel="noopener" href="${base+enc(q)}">${t}<small>${sub}</small></a>`).join('')};
+links('#vids',VIDS,'https://www.youtube.com/results?search_query=','يفتح على يوتيوب');
+links('#pods',PODS,'https://www.youtube.com/results?search_query=','يفتح على يوتيوب');
+</script>
+</body>
+</html>
